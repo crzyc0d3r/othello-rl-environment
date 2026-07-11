@@ -1,0 +1,2 @@
+# Install this in addition to requirements.txt to use --policy openai.
+openai>=1.30.0

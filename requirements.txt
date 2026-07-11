@@ -1,0 +1,9 @@
+# The game engine, opponents, environment, policies (random/minimax), and
+# CLI eval harness use only the Python standard library -- nothing to
+# install for the default `--policy random` / `--policy minimax` paths.
+#
+# Optional extras:
+#   requirements-llm.txt  - lets --policy openai drive the environment with
+#                            a real model (OpenAI, a local vLLM server, or
+#                            Lightning AI hosted inference)
+#   requirements-dev.txt  - pytest, for running the test suite
