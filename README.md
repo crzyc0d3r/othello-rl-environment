@@ -1,9 +1,8 @@
-# Othello RL Environment
+# Othello environment for language models
 
-A complete, runnable reinforcement-learning environment that teaches a language
-model to play Othello (Reversi) against a scripted opponent, built around the
-same loop used by modern LLM-RL frameworks: **state -> action -> reward ->
-environment**.
+Evaluate a language model playing Othello (Reversi) against a scripted opponent. Each turn presents the board and legal moves, checks the response and updates the game state. The environment supplies reward signals for reinforcement learning.
+
+[Run the project](#quickstart) · [Code map](#code-map)
 
 ## Why this exists
 
@@ -92,27 +91,9 @@ python -m othello_env.cli_eval --policy openai --opponent random minimax --games
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph Loop["One turn"]
-        S["State\nboard text + legal moves"] --> P["Policy\n(LLM or scripted)"]
-        P -->|"&lt;think&gt;...&lt;/think&gt;\n&lt;move&gt;d3&lt;/move&gt;"| A["Action"]
-        A --> E["OthelloEnv.env_response"]
-        E -->|"invalid: retry\n(capped, penalized)"| P
-        E -->|"valid: apply move,\nlet White reply"| S2["Next state"]
-        S2 --> P
-    end
-    E -->|"game over"| R["4 reward signals\nwin/loss + piece advantage\n+ format + invalid-move penalty"]
-    R --> T["combine_rewards -> total"]
-```
+![Othello environment for language models workflow from State to combine_rewards - total](docs/architecture.svg)
 
-```mermaid
-flowchart TD
-    A["cli_eval.py --save games.jsonl\n(data generation: strongest policy\nplays N games)"] --> B["scripts/filter_dataset.py\nkeep wins + draws only"]
-    B --> C["Supervised fine-tuning\n(teach format + valid moves)"]
-    C --> D["RL training (GRPO)\nmultiple rollouts per position,\nscored against the group average"]
-    D -.->|"swap OTHELLO_MODEL,\nre-run eval"| A
-```
+![How saved games supply examples for an Othello policy.](docs/training-data.svg)
 
 ## Code map
 
