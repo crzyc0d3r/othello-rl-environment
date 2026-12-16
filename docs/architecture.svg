@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="826" height="974" viewBox="0 0 826 974" role="img" aria-labelledby="title description">
+  <title id="title">Othello environment for language models workflow from State to combine_rewards -&gt; total</title>
+  <desc id="description">State board text + legal moves → Policy (LLM or scripted). Policy (LLM or scripted) → Action (&lt;think&gt;...&lt;/think&gt; &lt;move&gt;d3&lt;/move&gt;). Action → OthelloEnv.env_response. OthelloEnv.env_response → Policy (LLM or scripted) (invalid: retry (capped, penalized)). OthelloEnv.env_response → Next state (valid: apply move, let White reply). Next state → Policy (LLM or scripted). OthelloEnv.env_response → 4 reward signals win/loss + piece advantage + format + invalid-move penalty (game over). 4 reward signals win/loss + piece advantage + format + invalid-move penalty → combine_rewards -&gt; total.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-loop" class="glyph"><path d="M5 20a19 19 0 0 1 35-7l2 4m0-12v12H30m13 11a19 19 0 0 1-35 7l-2-4m0 12V31h12"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="i-target" class="glyph"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="4" fill="currentColor"/></g>
+  </defs>
+  <rect x="1" y="1" width="824" height="972" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="8" y="8" width="450" height="780.5" rx="17"/>
+    <g class="gray"><path d="M169.45,146.3 C167.93,156.53 166.25,167.81 164.63,178.69" class="edge-bg"/><path d="M169.45,146.3 C167.93,156.53 166.25,167.81 164.63,178.69" class="edge"/><polygon class="arrow" points="168.22,179.08 163.14,188.74 161.09,178.02"/></g>
+    <g class="gray"><path d="M201.37,269.33 C234.53,297.23 279.9,335.41 314.46,364.48" class="edge-bg"/><path d="M201.37,269.33 C234.53,297.23 279.9,335.41 314.46,364.48" class="edge"/><polygon class="arrow" points="316.7,361.66 322.26,371.05 312.06,367.17"/></g>
+    <g class="gray"><path d="M330.23,442.3 C318.22,453.81 304.58,466.87 291.87,479.04" class="edge-bg"/><path d="M330.23,442.3 C318.22,453.81 304.58,466.87 291.87,479.04" class="edge"/><polygon class="arrow" points="294.7,481.32 284.77,485.84 289.71,476.11"/></g>
+    <g class="red"><path d="M147.85,488.61 C127.63,477.08 108.92,461.87 97,442.01 66.86,391.78 94.95,325.7 121.96,281.2" class="edge-bg"/><path d="M147.85,488.61 C127.63,477.08 108.92,461.87 97,442.01 66.86,391.78 94.95,325.7 121.96,281.2" class="edge"/><polygon class="arrow" points="118.85,279.36 127.4,272.57 124.95,283.21"/></g>
+    <g class="green"><path d="M236.23,557.2 C224.89,592.11 206.97,647.33 194.2,686.67" class="edge-bg"/><path d="M236.23,557.2 C224.89,592.11 206.97,647.33 194.2,686.67" class="edge"/><polygon class="arrow" points="197.66,687.69 191.05,696.37 190.8,685.46"/></g>
+    <g class="gray"><path d="M156.32,700.08 C134.37,665.81 102.24,610.15 87,557 54.53,443.78 29.83,396.59 84,292.01 86.22,287.73 88.89,283.64 91.88,279.75" class="edge-bg"/><path d="M156.32,700.08 C134.37,665.81 102.24,610.15 87,557 54.53,443.78 29.83,396.59 84,292.01 86.22,287.73 88.89,283.64 91.88,279.75" class="edge"/><polygon class="arrow" points="88.92,277.65 98.44,272.31 94.33,282.42"/></g>
+    <g class="gray"><path d="M354.06,557.5 C371.43,564.19 388.96,571.73 405,580 445.03,600.64 486.17,627.68 521.83,653.3" class="edge-bg"/><path d="M354.06,557.5 C371.43,564.19 388.96,571.73 405,580 445.03,600.64 486.17,627.68 521.83,653.3" class="edge"/><polygon class="arrow" points="523.8,650.28 530.02,659.25 519.57,656.11"/></g>
+    <g class="gray"><path d="M624,807.26 C624,818.28 624,829.41 624,839.72" class="edge-bg"/><path d="M624,807.26 C624,818.28 624,829.41 624,839.72" class="edge"/><polygon class="arrow" points="627.61,839.42 624,849.72 620.4,839.42"/></g>
+    <rect fill="var(--cluster)" x="180.5" y="12" width="105" height="34" rx="8"/><text x="233" y="34.6" class="head">One turn</text>
+    <g class="ink"><rect class="node" x="28" y="70" width="294" height="76" rx="14"/><circle class="well" cx="59" cy="108" r="20"/><use xlink:href="#i-doc" transform="translate(45.8,94.8) scale(.55)"/><text x="196" y="102.5" class="main">State</text><text x="196" y="125.5" class="sub">board text + legal moves</text></g>
+    <g class="violet"><rect class="node" x="45" y="193.01" width="224" height="76" rx="14"/><circle class="well" cx="76" cy="231.01" r="20"/><use xlink:href="#i-shield" transform="translate(62.8,217.81) scale(.55)"/><text x="178" y="225.51" class="main">Policy</text><text x="178" y="248.51" class="sub">(LLM or scripted)</text></g>
+    <g class="violet"><rect class="node" x="292" y="374.01" width="146" height="68" rx="14"/><circle class="well" cx="323" cy="408.01" r="20"/><use xlink:href="#i-target" transform="translate(309.8,394.81) scale(.55)"/><text x="386" y="414.01" class="main">Action</text></g>
+    <g class="blue"><rect class="node" x="100.5" y="489" width="293" height="68" rx="14"/><circle class="well" cx="131.5" cy="523" r="20"/><use xlink:href="#i-doc" transform="translate(118.3,509.8) scale(.55)"/><text x="268" y="529" class="main">OthelloEnv.env_response</text></g>
+    <g class="violet"><rect class="node" x="96.5" y="700.5" width="165" height="68" rx="14"/><circle class="well" cx="127.5" cy="734.5" r="20"/><use xlink:href="#i-loop" transform="translate(114.3,721.3) scale(.55)"/><text x="200" y="740.5" class="main">Next state</text></g>
+    <g class="violet"><rect class="node" x="478.5" y="662" width="291" height="145" rx="14"/><circle class="well" cx="509.5" cy="734.5" r="20"/><use xlink:href="#i-scale" transform="translate(496.3,721.3) scale(.55)"/><text x="645" y="694.5" class="main">4 reward signals</text><text x="645" y="717.5" class="sub">win/loss + piece</text><text x="645" y="740.5" class="sub">advantage</text><text x="645" y="763.5" class="sub">+ format + invalid-move</text><text x="645" y="786.5" class="sub">penalty</text></g>
+    <g class="ink"><rect class="node" x="474" y="854" width="300" height="68" rx="14"/><circle class="well" cx="505" cy="888" r="20"/><use xlink:href="#i-scale" transform="translate(491.8,874.8) scale(.55)"/><text x="645" y="894" class="main">combine_rewards -&gt; total</text></g>
+    <g class="gray"><rect class="pill" x="301.72" y="296.01" width="183" height="51" rx="10"/><text x="393.22" y="316.61" class="badge">&lt;think&gt;...&lt;/think&gt;</text><text x="393.22" y="337.61" class="badge">&lt;move&gt;d3&lt;/move&gt;</text></g>
+    <g class="red"><rect class="pill" x="101" y="382.51" width="173" height="51" rx="10"/><text x="187.5" y="403.11" class="badge">invalid: retry</text><text x="187.5" y="424.11" class="badge">(capped, penalized)</text></g>
+    <g class="green"><rect class="pill" x="232.76" y="584" width="162" height="51" rx="10"/><text x="313.76" y="604.6" class="badge">valid: apply move,</text><text x="313.76" y="625.6" class="badge">let White reply</text></g>
+    <g class="gray"><rect class="pill" x="502.9" y="594.5" width="105" height="30" rx="10"/><text x="555.4" y="615.1" class="badge">game over</text></g>
+  </g>
+</svg>
